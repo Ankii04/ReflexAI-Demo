@@ -1,0 +1,17 @@
+--- a/engine.py
++++ b/engine.py
+@@ -116,14 +116,6 @@
+         self.order = list(COLORS) + ["copy","copy","copy"]
+         rng.shuffle(self.order)
+         self.decoys = max(1, min(5, int(cfg.get("decoys", 3))))
+-        if "decoy" in self.effects:
+-            # Keep the provisional speech target visible on mixed challenges.
+-            protected = {self.target, self.other} if "interrupt" in self.effects else {self.target}
+-            for idx, label in enumerate(self.order):
+-                if self.order.count("copy") >= self.decoys:
+-                    break
+-                if label not in protected:
+-                    self.order[idx] = "copy"
+         self.dispatched = 0
+         self.selected = None
+ 

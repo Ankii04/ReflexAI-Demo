@@ -1,0 +1,75 @@
+{
+  "source": "local",
+  "timing": "command-ready origin, no speech, private WM_PRINTCLIENT only",
+  "groups": [
+    {
+      "mode": "sequential",
+      "moving": false,
+      "n": 30,
+      "verified": 30,
+      "wrong": 0,
+      "median_ms": {
+        "prepare_ms": 0.002,
+        "capture_ms": 1.433,
+        "locate_ms": 0.673,
+        "validate_ms": 2.25,
+        "action_ms": 4.357,
+        "verified_ms": 6.094
+      }
+    },
+    {
+      "mode": "sequential",
+      "moving": true,
+      "n": 30,
+      "verified": 30,
+      "wrong": 0,
+      "median_ms": {
+        "prepare_ms": 0.002,
+        "capture_ms": 1.431,
+        "locate_ms": 0.665,
+        "validate_ms": 2.246,
+        "action_ms": 4.352,
+        "verified_ms": 6.197
+      }
+    },
+    {
+      "mode": "latest",
+      "moving": false,
+      "n": 30,
+      "verified": 30,
+      "wrong": 0,
+      "median_ms": {
+        "prepare_ms": 1.565,
+        "capture_ms": 0.011,
+        "locate_ms": 0.671,
+        "validate_ms": 2.494,
+        "action_ms": 3.125,
+        "verified_ms": 5.003
+      }
+    },
+    {
+      "mode": "latest",
+      "moving": true,
+      "n": 30,
+      "verified": 30,
+      "wrong": 0,
+      "median_ms": {
+        "prepare_ms": 1.441,
+        "capture_ms": 0.01,
+        "locate_ms": 0.676,
+        "validate_ms": 2.275,
+        "action_ms": 3.044,
+        "verified_ms": 4.707
+      }
+    }
+  ],
+  "usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_tokens": 0,
+    "reported": 0,
+    "limit": 20,
+    "model": "gpt-5.4-mini"
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ReflexAI · Voice input</title>
+<style>body{background:#0c1217;color:#f8fafc;font:18px/1.6 system-ui;margin:10vh auto;max-width:640px;padding:24px}strong,small{color:#5de3bd}button{background:#5de3bd;border:none;border-radius:8px;padding:14px 24px;font:inherit;cursor:pointer}button:disabled{opacity:.6}p{color:#b0c2cf}</style>
+<small>REFLEXAI / WINDOWS</small><h1>Voice input</h1>
+<p>Your browser may send microphone audio to its speech service. Enable this only if you agree. Return focus to the native ReflexAI panel before speaking. Keep this tab open.</p>
+<p>Try <strong>click alpha</strong>, click bravo, click delta, click echo, click hotel, click tango, shuffle, type hello world, cancel or stop. Each recognized final command runs immediately in the panel. Press F8 to exit the desktop agent.</p>
+<button id="start">Enable microphone</button> <button id="end" disabled>Stop listening</button>
+<p id="out" role="status">Microphone off</p>
+<script>
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+const start=document.querySelector('#start'),end=document.querySelector('#end'),out=document.querySelector('#out');
+let current,chain=Promise.resolve();
+function send(kind,text=''){
+ chain=chain.then(async()=>{
+   const res=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,text}),signal:AbortSignal.timeout(1000)});
+   if(!res.ok)throw Error();
+ }).catch(()=>{current?.abort();out.textContent='Agent disconnected. Disable the microphone.'})
+}
+if(!Speech){start.disabled=true;out.textContent='Browser speech unavailable. Use the typed controls.'}
+start.onclick=()=>{
+ const r=current=new Speech();r.continuous=true;r.lang='en-US';r.interimResults=true;
+ r.onstart=()=>{send('ready');out.textContent='Listening · focus the Windows panel';start.disabled=true;end.disabled=false};
+ r.onspeechstart=()=>send('begin');
+ r.onresult=e=>{
+   for(let i=e.resultIndex;i<e.results.length;i++){
+    const item=e.results[i],text=item[0].transcript.toLowerCase().trim().replace(/[.!?]+$/,'');
+    out.textContent='Listening · '+text;
+    if(/^(click (alpha|bravo|delta|echo|hotel|tango)|stop|cancel|shuffle|type hello world)$/.test(text)){
+      send(item.isFinal?'final':'partial',text);
+      if(item.isFinal&&text==='stop')r.abort();
+    }else if(item.isFinal)send('reject');
+   }
+ };
+ r.onerror=e=>out.textContent='Speech service · '+e.error;
+ r.onend=()=>{current=null;send('closed');start.disabled=false;end.disabled=true;out.textContent+=' · microphone off'};
+ r.start()
+};
+end.onclick=()=>current?.abort();
+window.addEventListener('pagehide',()=>current?.abort());
+setInterval(async()=>{if(current)try{if(!(await fetch(location.pathname,{method:'GET',cache:'no-store'})).ok)current?.abort()}catch{current?.abort()}},1500)
+</script></html>

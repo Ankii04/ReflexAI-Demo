@@ -1,0 +1,43 @@
+{
+  "profile": "equal-delay",
+  "trials": 3,
+  "seed": 42,
+  "delay": 500,
+  "fps": 30,
+  "speed": 3,
+  "decoys": 2,
+  "scenarios": [
+    "static",
+    "move",
+    "decoy",
+    "overlay",
+    "interrupt",
+    "flood",
+    "delay",
+    "stale",
+    "noise",
+    "injection",
+    "recovery",
+    "switch"
+  ],
+  "modes": [
+    "sequential",
+    "concurrent",
+    "full"
+  ],
+  "live": false,
+  "max_requests": 0,
+  "utc": "2026-12-18T11:35:33.321023+00:00",
+  "python": "3.12.10",
+  "os": "Windows 11",
+  "cpu": "AMD64",
+  "cores": 8,
+  "files_sha256": {
+    "engine.py": "233a92be3307f4955d81bb36475e92d61cbc152700d84f76226892f0a38c38d7",
+    "provider.py": "e523bda105027177810adbb1a4529fca169fee256ef84b6d13cf88d5e8f0984e",
+    "benchmarks/runner.py": "6d3032d06ebac70db816abdb2c6ecc7f3f94eab4de5052d9840eb40645185b8c"
+  },
+  "planned": 108,
+  "clock": "perf_counter_ns",
+  "order": "randomized blocks and within-block mode order"
+}

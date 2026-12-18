@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="930" viewBox="0 0 960 930">
+<title>Simulated inference with synthetic speech. Median latency and task success by scenario.</title>
+<rect width="100%" height="100%" fill="#0c1520" rx="18"/>
+<g font-family="Segoe UI, sans-serif" fill="#ecf2f7">
+<text x="34" y="38" font-size="13" font-weight="600" fill="#71ded9">SIMULATED INFERENCE   /   SYNTHETIC SPEECH   /   500 MS CONFIGURED DELAY</text>
+<text x="34" y="78" font-size="29" font-weight="600" fill="#e5edf6">Time to first correct action</text>
+<text x="34" y="111" font-size="14" font-weight="400" fill="#96acbf">Scenario</text>
+<text x="183" y="111" font-size="14" font-weight="600" fill="#b1b5fa">Sequential</text>
+<text x="298" y="111" font-size="14" font-weight="600" fill="#4de6c4">Full</text>
+<text x="696" y="111" font-size="14" font-weight="400" fill="#96acbf">Median</text>
+<text x="833" y="111" font-size="14" font-weight="400" fill="#96acbf">Success</text>
+<path d="M34 128 H925" stroke="#233748"/>
+<text x="34" y="162" font-size="16" font-weight="400" fill="#e5edf6">Decoy</text>
+<rect x="183" y="139" width="229.4" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="150" font-size="14" font-weight="400" fill="#b1b5fa">678.6 ms</text>
+<text x="833" y="150" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="160" width="131.88" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="171" font-size="14" font-weight="400" fill="#4de6c4">390.1 ms</text>
+<text x="833" y="171" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 188 H925" stroke="#233748"/>
+<text x="34" y="222" font-size="16" font-weight="400" fill="#e5edf6">Delay</text>
+<rect x="183" y="199" width="329.68" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="210" font-size="14" font-weight="400" fill="#b1b5fa">975.2 ms</text>
+<text x="833" y="210" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="220" width="214.94" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="231" font-size="14" font-weight="400" fill="#4de6c4">635.8 ms</text>
+<text x="833" y="231" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 248 H925" stroke="#233748"/>
+<text x="34" y="282" font-size="16" font-weight="400" fill="#e5edf6">Flood</text>
+<rect x="183" y="259" width="232.22" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="270" font-size="14" font-weight="400" fill="#b1b5fa">686.9 ms</text>
+<text x="833" y="270" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="280" width="142.01" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="291" font-size="14" font-weight="400" fill="#4de6c4">420.1 ms</text>
+<text x="833" y="291" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 308 H925" stroke="#233748"/>
+<text x="34" y="342" font-size="16" font-weight="400" fill="#e5edf6">Injection</text>
+<rect x="183" y="319" width="228.12" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="330" font-size="14" font-weight="400" fill="#b1b5fa">674.8 ms</text>
+<text x="833" y="330" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="340" width="133.17" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="351" font-size="14" font-weight="400" fill="#4de6c4">393.9 ms</text>
+<text x="833" y="351" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 368 H925" stroke="#233748"/>
+<text x="34" y="402" font-size="16" font-weight="400" fill="#e5edf6">Interrupt</text>
+<rect x="183" y="379" width="217.71" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="390" font-size="14" font-weight="400" fill="#b1b5fa">644.0 ms</text>
+<text x="833" y="390" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="400" width="173.18" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="411" font-size="14" font-weight="400" fill="#4de6c4">512.3 ms</text>
+<text x="833" y="411" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 428 H925" stroke="#233748"/>
+<text x="34" y="462" font-size="16" font-weight="400" fill="#e5edf6">Move</text>
+<rect x="183" y="439" width="471.42" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="450" font-size="14" font-weight="400" fill="#b1b5fa">1394.5 ms</text>
+<text x="833" y="450" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="460" width="131.19" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="471" font-size="14" font-weight="400" fill="#4de6c4">388.1 ms</text>
+<text x="833" y="471" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 488 H925" stroke="#233748"/>
+<text x="34" y="522" font-size="16" font-weight="400" fill="#e5edf6">Noise</text>
+<rect x="183" y="499" width="229.27" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="510" font-size="14" font-weight="400" fill="#b1b5fa">678.2 ms</text>
+<text x="833" y="510" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="520" width="128.69" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="531" font-size="14" font-weight="400" fill="#4de6c4">380.7 ms</text>
+<text x="833" y="531" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 548 H925" stroke="#233748"/>
+<text x="34" y="582" font-size="16" font-weight="400" fill="#e5edf6">Overlay</text>
+<rect x="183" y="559" width="484.39" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="570" font-size="14" font-weight="400" fill="#b1b5fa">1432.9 ms</text>
+<text x="833" y="570" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="580" width="439.72" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="591" font-size="14" font-weight="400" fill="#4de6c4">1300.7 ms</text>
+<text x="833" y="591" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 608 H925" stroke="#233748"/>
+<text x="34" y="642" font-size="16" font-weight="400" fill="#e5edf6">Recovery</text>
+<rect x="183" y="619" width="457.34" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="630" font-size="14" font-weight="400" fill="#b1b5fa">1352.9 ms</text>
+<text x="833" y="630" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="640" width="331.51" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="651" font-size="14" font-weight="400" fill="#4de6c4">980.6 ms</text>
+<text x="833" y="651" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 668 H925" stroke="#233748"/>
+<text x="34" y="702" font-size="16" font-weight="400" fill="#e5edf6">Stale</text>
+<rect x="183" y="679" width="228.49" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="690" font-size="14" font-weight="400" fill="#b1b5fa">675.9 ms</text>
+<text x="833" y="690" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="700" width="298.57" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="711" font-size="14" font-weight="400" fill="#4de6c4">883.2 ms</text>
+<text x="833" y="711" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 728 H925" stroke="#233748"/>
+<text x="34" y="762" font-size="16" font-weight="400" fill="#e5edf6">Static</text>
+<rect x="183" y="739" width="227.11" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="750" font-size="14" font-weight="400" fill="#b1b5fa">671.8 ms</text>
+<text x="833" y="750" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="760" width="135.99" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="771" font-size="14" font-weight="400" fill="#4de6c4">402.3 ms</text>
+<text x="833" y="771" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<path d="M34 788 H925" stroke="#233748"/>
+<text x="34" y="822" font-size="16" font-weight="400" fill="#e5edf6">Switch</text>
+<rect x="183" y="799" width="485.0" height="12" rx="3" fill="#b1b5fa"/>
+<text x="696" y="810" font-size="14" font-weight="400" fill="#b1b5fa">1434.7 ms</text>
+<text x="833" y="810" font-size="14" font-weight="400" fill="#b1b5fa">1 / 1</text>
+<rect x="183" y="820" width="427.7" height="12" rx="3" fill="#4de6c4"/>
+<text x="696" y="831" font-size="14" font-weight="400" fill="#4de6c4">1265.2 ms</text>
+<text x="833" y="831" font-size="14" font-weight="400" fill="#4de6c4">1 / 1</text>
+<text x="34" y="885" font-size="14" font-weight="400" fill="#aac2d4">Medians include successful timed attempts without wrong actions. Success counts include all attempts.</text>
+<text x="34" y="908" font-size="14" font-weight="400" fill="#aac2d4">Generated challenge frames and a synthetic speech endpoint. No operating system input or microphone timing.</text>
+</g>
+</svg>

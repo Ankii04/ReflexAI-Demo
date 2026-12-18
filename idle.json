@@ -1,0 +1,9 @@
+{
+  "test": "owned hidden window observation only, no speech or planning",
+  "seconds": 600.140000000014,
+  "cpu_seconds": 8.5625,
+  "frames": 2931,
+  "changes": 1,
+  "peak_python_bytes": 1617163,
+  "requests": 0
+}

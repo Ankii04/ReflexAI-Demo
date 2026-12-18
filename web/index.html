@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReflexAI · Challenge lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#lab"><svg width="35" height="34" viewBox="0 0 36 34" aria-hidden="true"><path fill="currentColor" d="M11 2H35L30 10H6ZM6 14H20L15 22H1ZM16 23L22 14L34 32H22Z"/></svg>Reflex<span>AI</span></a>
+<nav aria-label="Workspace">
+<a href="#lab" data-icon="lab">Challenge lab</a><a href="#trace" data-icon="trace">Flight recorder</a><a href="#bench" data-icon="bench">Performance</a><a href="#settings" data-icon="settings">Settings</a>
+</nav>
+<div id="connection" class="status">Connecting</div>
+<button id="stop" class="stop" data-icon="stop" title="Stop lab run (Escape)">Stop</button>
+</div></header>
+<main class="wrap">
+<div id="error" hidden role="alert"></div>
+<section id="lab">
+<div class="heading">
+<div><div class="eyebrow">Controlled environment</div><h1>Break my agent</h1><p>Choose a fault, then see whether the agent clicks the right tile.</p></div>
+<span class="badge" id="provider"></span>
+</div>
+<div class="split">
+<div class="panel preview">
+<div class="title"><h2 data-icon="screen">Agent view</h2><span id="running" role="status" class="status">Ready</span></div>
+<div class="canvas"><img alt="Isolated challenge board showing the current target and decoys" width="640" height="360" id="preview"></div>
+<div class="caption"><span id="board">Challenge board</span><span>640 × 360</span></div>
+<div id="metrics" class="metrics"></div>
+</div>
+<form id="controls" class="panel">
+<div class="title"><h2 data-icon="tune">Test conditions</h2><a class="text" href="#settings" data-icon="settings">More</a></div>
+<fieldset id="conditions">
+<label>Challenge<select id="scenario"></select></label>
+<p id="description"></p>
+<div class="pair"><label>Pipeline<select id="mode"></select></label><label>Seed<div class="input"><input required id="seed" type="number" min="0" max="999999" value="42"><button id="shuffle" type="button" data-icon="shuffle" aria-label="Randomize seed"></button></div></label></div>
+<label class="range">Provider delay <output for="delay" id="delayLabel"></output><input id="delay" type="range" min="0" max="3000" step="50" value="500"></label>
+<div class="voiceTitle">Instruction<button type="button" id="mic" class="text" data-icon="mic">Use voice</button></div>
+<div role="group" aria-label="Click target" class="choice"><label><input type="radio" name="target" value="blue" checked><span>Blue</span></label><label><input type="radio" name="target" value="green"><span>Green</span></label><label><input type="radio" name="target" value="orange"><span>Orange</span></label></div>
+<p id="voiceText" aria-live="polite"></p>
+<button id="run" type="submit" class="primary" data-icon="play" disabled>Run challenge</button>
+</fieldset>
+<p id="method">Timing starts at the end of a scripted utterance. Voice input selects the target only.</p>
+</form>
+</div>
+<div class="panel feed">
+<div class="title"><h2 data-icon="trace">Event stream</h2><a class="text" href="#trace">Open recorder ↗</a></div>
+<div id="events"></div>
+</div>
+</section>
+<section id="trace" hidden>
+<div class="heading"><div><div class="eyebrow">Session history</div><h1>Flight recorder</h1><p>Inspect timing across concurrent operations. All times are relative to the run start.</p></div><button id="export" data-icon="download">Export JSON</button></div>
+<div class="panel"><div class="title"><label for="record">Inspect run</label><select id="record"></select></div>
+<div id="timeline"></div><div id="breakdown" class="metrics"></div><div id="traceEvents"></div></div>
+</section>
+<section id="bench" hidden>
+<div class="heading"><div><div class="eyebrow">Offline benchmark</div><h1>Performance lab</h1><p>Compare the same scenario across pipelines. Shorter bars indicate faster median actions.</p></div><button id="csv" data-icon="download">Export CSV</button></div>
+<div class="panel"><div class="title"><label for="dataset">Experiment</label><select id="dataset"></select><label for="case">Scenario</label><select id="case"></select></div><div id="table"></div></div>
+<div class="notice">These trials use simulated inference. P50 and P95 measure the median and 95th percentile for correct actions only. Small samples make these estimates unstable. Success includes every trial. Hybrid uses a local matcher. Live OpenAI results are excluded.</div>
+</section>
+<section id="settings" hidden>
+<div class="heading"><div><div class="eyebrow">Local session</div><h1>Settings</h1><p>Changes apply to the next challenge. Refresh to restore defaults.</p></div><a href="#lab" class="text">Return to lab →</a></div>
+<div class="two">
+<div class="panel pad"><h2 data-icon="tune">Challenge engine</h2>
+<label>Inference provider<select id="live"><option value="offline">Offline · simulated inference</option><option value="live" disabled>OpenAI · paid requests</option></select></label>
+<p id="license"></p><p id="usage"></p>
+<label class="range">Frame rate<output id="fpsLabel" for="fps"></output><input type="range" id="fps" min="1" max="30" value="30"></label>
+<label class="range">Decoys<output id="decoysLabel" for="decoys"></output><input type="range" id="decoys" min="1" max="5" value="2"></label>
+<label class="range">Target speed<output id="speedLabel" for="speed"></output><input type="range" id="speed" min="1" max="5" value="3"></label>
+</div>
+<div class="panel pad"><h2 data-icon="screen">Scope & privacy</h2>
+<p>The lab only manipulates the generated board. No desktop access is required. Stop or press Escape to cancel the lab run. Requests already sent may still incur charges.</p>
+<p>Optional browser dictation may send audio to your browser’s speech service. Say “click blue”, “click green” or “click orange”. Check the selected color before starting.</p>
+<p>Native Windows control runs separately. From the project root, inspect its options first.</p>
+<code>python -m desktop --help</code>
+</div></div>
+</section>
+<footer>ReflexAI <span>·</span> Ankit Kumar <span> / </span> Scogo AI engineering challenge</footer>
+</main>
+</body>
+</html>
