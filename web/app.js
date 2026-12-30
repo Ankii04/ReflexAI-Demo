@@ -29,7 +29,7 @@ const scenarios={
   switch:['Window switch','The foreground window changes while a click is being prepared.'],
   random:['Random combination','Several disruptions occur together. Save the seed to reproduce them.']
 };
-const modes={sequential:'Sequential',concurrent:'Concurrent',speculative:'Speculative',full:'Full ReflexAI',hybrid:'Hybrid'};
+const modes={sequential:'Sequential',concurrent:'Concurrent',speculative:'Speculative',full:'Full ReflexAI',hybrid:'Hybrid',responsive:'Responsive (offline)'};
 const color={speech:'#b6a3ff',capture:'#77bbfa',inference:'#f0ba6e',validation:'#59d4ca',execution:'#66e3a6',recovery:'#ff9389'};
 let state={},dirty=false,online=false,pending=false,listening=null,generation=0;
 const node=(tag,text,cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;return el};
@@ -62,17 +62,19 @@ function loadConfig(c){
   $('live').value=c.live?'live':'offline';
 }
 function controls(){
+  if ($('mode').value==='responsive') $('live').value='offline';
   const c=config(),live=state.running?state.config?.live:c.live;
   const hybrid=c.mode==='hybrid';
+  const responsive=c.mode==='responsive';
   $('provider').textContent=hybrid?'Local · pixel matching':live?'OpenAI · paid inference':'Offline · simulated inference';
   $('provider').className='badge'+(live&&!hybrid?' live':'');
-  $('description').textContent=scenarios[c.scenario][1];
+  $('description').textContent=scenarios[c.scenario][1]+(responsive?' Responsive retires stale work immediately; up to two offline planner threads.':'');
   $('delay').parentElement.hidden=hybrid||c.live&&c.scenario!=='delay';
   for(const k of ['delay','fps','decoys','speed'])$(k+'Label').textContent=c[k]+({delay:' ms',fps:' fps',speed:' / 5'}[k]||'');
   $('conditions').disabled=!!(state.running||pending);
   $('run').disabled=!online||!!listening||!!state.running||pending;
   for(const key of ['live','speed','fps','decoys'])$(key).disabled=!!state.running||pending;
-  $('live').options[1].disabled=!state.available;
+  $('live').options[1].disabled=!state.available||responsive;
   const u=state.usage;
   if(u)$('usage').textContent=u.model+' / '+u.calls+' of '+u.limit+' live requests in this process / '+u.input_tokens+' input and '+u.output_tokens+' output tokens reported across '+u.reported+' completed responses. Cached input: '+u.cached_tokens+'. Counts may be partial.';
   $('license').textContent=state.available?'OpenAI is available. Only the generated board and color instruction are sent for inference.':'Set OPENAI_API_KEY before starting the server to enable paid vision requests.';
@@ -140,11 +142,11 @@ function trace(){
   }
   const axis=node('div','','axis');for(let j=0;j<=4;j++)axis.append(node('span',Math.round(end*j/4)+' ms'));
   tl.append(axis,node('p','Each tick marks an event. Shading spans the first and last events in each lane.'));
-  const r=rec.result;if(r)tl.append(node('p','Frames '+r.frames+' · Replaced '+r.replaced+' · Rejected '+r.rejected+' · Incorrect '+r.wrong+' · Frame age '+fmt(r.frame_age_ms)));
+  const r=rec.result;if(r)tl.append(node('p','Frames '+r.frames+' · Replaced '+r.replaced+' · Rejected '+r.rejected+' · Incorrect '+r.wrong+' · Frame age '+fmt(r.frame_age_ms)+(rec.config.mode==='responsive'?' · Superseded '+r.superseded+' · Late ignored '+r.late_ignored+' · Peak in-flight '+r.peak_inflight:'')));
 }
 $('record').onchange=trace;
 function bench(){
-  const experiments={results:'Initial run',extended:'Six parallel workers',equal_delay:'Equal delay, no stream tail'};
+  const experiments={results:'Initial run',extended:'Six parallel workers',equal_delay:'Equal delay, no stream tail',responsive:'Revision handoff experiment'};
   const available=Object.keys(experiments).filter(k=>state.datasets?.[k]);
   if($('dataset').length!==available.length)$('dataset').replaceChildren(...available.map(k=>new Option(experiments[k],k)));
   const data=state.datasets?.[$('dataset').value]||state.benchmarks||[],list=[...new Set(data.map(b=>b.scenario))];

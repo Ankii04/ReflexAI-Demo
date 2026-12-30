@@ -15,7 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCENARIOS = "static move decoy overlay interrupt flood delay stale noise injection recovery switch".split()
-MODES = "sequential concurrent speculative full hybrid".split()
+MODES = "sequential concurrent speculative full hybrid responsive".split()
+LEGACY_MODES = MODES[:-1]
 PROFILES = {"smoke": 1, "standard": 30, "extended": 100}
 PARAMS = "seed scenario mode target fps delay speed decoys live".split()
 FIELDS = "success latency_ms verified_ms requests frames replaced rejected wrong".split()
@@ -100,7 +101,7 @@ def comparisons(rows):
     out = []
     for scenario, modes in sorted(grouped.items()):
         for a, b in [("sequential", "concurrent"), ("concurrent", "speculative"),
-                     ("speculative", "full"), ("sequential", "full")]:
+                     ("speculative", "full"), ("sequential", "full"), ("full", "responsive")]:
             if a not in modes or b not in modes:
                 continue
             blocks = sorted(modes[a].keys() & modes[b].keys())
@@ -239,7 +240,7 @@ def main():
     p.add_argument("--speed", type=int, choices=range(1, 6), default=3)
     p.add_argument("--decoys", type=int, choices=range(1, 6), default=2)
     p.add_argument("--scenarios", type=lambda s: parse_list(s, SCENARIOS+["random"]), default=SCENARIOS)
-    p.add_argument("--modes", type=lambda m: parse_list(m, MODES), default=MODES)
+    p.add_argument("--modes", type=lambda m: parse_list(m, MODES), default=LEGACY_MODES)
     p.add_argument("--live", action="store_true", help="Use paid provider on generated challenge images")
     p.add_argument("--max-requests", type=int, default=0, help="Live admission budget, reserves 3 calls per run")
     p.add_argument("--out", type=Path, default=ROOT / "benchmarks/results")
@@ -252,6 +253,8 @@ def main():
     if not (1 <= args.trials <= 1000 and 0 <= args.delay <= 3000 and 1 <= args.fps <= 60):
         p.error("Require 1–1000 trials, 0–3000 ms delay and 1–60 FPS")
     if args.live:
+        if "responsive" in args.modes:
+            p.error("Responsive mode is offline only")
         if args.out.resolve() == (ROOT / "benchmarks/results").resolve():
             p.error("Use a separate --out directory for live runs")
         if not os.getenv("OPENAI_API_KEY"):

@@ -84,6 +84,22 @@ class ServerTest(unittest.TestCase):
         self.assertTrue(state["result"]["aborted"])
         self.assertEqual(state["result"]["wrong"],0)
 
+    def test_responsive_api(self):
+        self.assertEqual(self.request("/api/run",{"mode":"responsive","live":True})[0],400)
+        self.assertEqual(self.request("/api/run",{"mode":"responsive","scenario":"stale","delay":500})[0],200)
+        for _ in range(300):
+            state=json.loads(self.request("/api/state")[1])
+            if not state["running"]:
+                break
+            time.sleep(.01)
+        self.assertFalse(state["running"])
+        self.assertTrue(state["result"]["success"])
+        self.assertEqual(state["result"]["wrong"],0)
+        self.assertEqual(state["result"]["superseded"],1)
+        self.assertTrue(any("retired partial plan" in e["detail"] for e in state["events"]))
+        if "responsive" in state["datasets"]:
+            self.assertEqual({r["mode"] for r in state["datasets"]["responsive"]},{"full","responsive"})
+
     def test_board(self):
         self.assertIn(b"ReflexAI",self.request("/")[1])
         self.assertTrue(self.request("/preview?seed=2")[1].startswith(b"\x89PNG"))

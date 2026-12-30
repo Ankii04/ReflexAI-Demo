@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT = dict(scenario="move",mode="full",seed=42,delay=500,live=False,
                target="blue",fps=30,decoys=2,speed=3)
 OPTIONS = dict(scenario="static move decoy overlay interrupt flood delay stale noise injection recovery switch random",
-               mode="sequential concurrent speculative full hybrid",target="blue green orange")
+               mode="sequential concurrent speculative full hybrid responsive",target="blue green orange")
 BOUNDS = dict(seed=(0,2147483647),delay=(0,3000),fps=(1,60),decoys=(1,5),speed=(1,5))
 
 
@@ -33,6 +33,8 @@ def validate(data):
             raise ValueError("Invalid "+key)
     if type(c["live"]) is not bool:
         raise ValueError("Invalid provider")
+    if c["mode"] == "responsive" and c["live"]:
+        raise ValueError("Responsive mode is offline only")
     return c
 
 
@@ -80,7 +82,7 @@ class Lab:
 
     def snapshot(self):
         sets = {}
-        for folder in ("results","extended","equal_delay"):
+        for folder in ("results","extended","equal_delay","responsive"):
             try:
                 base = ROOT/"benchmarks"/folder
                 meta = json.loads((base/"manifest.json").read_text(encoding="utf-8"))

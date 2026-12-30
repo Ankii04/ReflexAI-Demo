@@ -16,7 +16,9 @@ W, H = 640, 360
 COLORS = {"blue": "648dff", "green": "47e5bb", "orange": "ffa459"}
 SCENARIOS = ("static", "move", "decoy", "overlay", "interrupt", "flood",
              "delay", "stale", "noise", "injection", "recovery", "switch", "random")
-MODES = ("sequential", "concurrent", "speculative", "full", "hybrid")
+MODES = ("sequential", "concurrent", "speculative", "full", "hybrid", "responsive")
+# Across responsive runs, never allow more than two planner threads alive.
+_RESPONSIVE_SLOTS = threading.BoundedSemaphore(2)
 CENTERS = [(x, y) for y in (124, 248) for x in (120, 320, 520)]
 # 5x7 glyph rows. Kept local so seeds render identically without system fonts.
 FONT = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.", [
@@ -227,7 +229,10 @@ def plan(frame, target, cfg, obsolete):
     # Explicitly modeled time to first command and remaining response tail.
     if cfg.get("scenario") == "delay":
         delay += .25
-    if obsolete.wait(delay):
+    # The responsive stale challenge intentionally models a worker that cannot
+    # cancel after dispatch. Its late result is ignored by the controller.
+    wait_token = threading.Event() if cfg.get("_late_partial") else obsolete
+    if wait_token.wait(delay):
         return None
     candidate = match(frame.image, target)
     if seq and obsolete.wait(delay * .25):
@@ -235,7 +240,9 @@ def plan(frame, target, cfg, obsolete):
     return candidate
 
 
-def start_worker(*args):
+def start_worker(*args, bounded=False):
+    if bounded and not _RESPONSIVE_SLOTS.acquire(blocking=False):
+        return None
     future = concurrent.futures.Future()
 
     def worker():
@@ -243,8 +250,16 @@ def start_worker(*args):
             future.set_result(plan(*args))
         except Exception as error:
             future.set_exception(error)
+        finally:
+            if bounded:
+                _RESPONSIVE_SLOTS.release()
 
-    threading.Thread(target=worker, daemon=True, name="visual-planner").start()
+    try:
+        threading.Thread(target=worker, daemon=True, name="visual-planner").start()
+    except Exception:
+        if bounded:
+            _RESPONSIVE_SLOTS.release()
+        raise
     return future
 
 
@@ -258,16 +273,20 @@ def run(config, emit, cancel):
     mode = cfg["mode"]
     if mode not in MODES:
         raise ValueError("unknown mode")
+    responsive = mode == "responsive"
+    if responsive and cfg.get("live"):
+        raise ValueError("Responsive mode is offline only")
     world = Fixture(cfg)
     seq = mode == "sequential"
-    speculate = mode in ("full", "speculative", "hybrid")
-    track = mode in ("full", "hybrid")
+    speculate = mode in ("full", "speculative", "hybrid", "responsive")
+    track = mode in ("full", "hybrid", "responsive")
     interval = 1000/min(60, max(1, int(cfg.get("fps", 30))))
     slot = Latest()
     stats = dict(success=False, latency_ms=None, verified_ms=None, first_action_ms=None,
                  requests=0, rejected=0, wrong=0, relocations=0, frame_age_ms=None,
                  active_scenario="+".join(sorted(world.effects)), aborted=False,
                  speculative_started=0, speculative_discarded=0, attempts=0,
+                 superseded=0, late_ignored=0, peak_inflight=0,
                  source="local" if mode=="hybrid" else "live" if cfg.get("live") else "simulated")
     start = time.perf_counter_ns()
 
@@ -300,6 +319,7 @@ def run(config, emit, cancel):
                 frame_id=slot.count)
 
     pending = None
+    retired = []  # Inference-only futures; never eligible for the commit gate.
     obsolete = threading.Event()
 
     def finish(status):
@@ -319,17 +339,29 @@ def run(config, emit, cancel):
         if cancel.is_set():
             return finish("cancelled")
         now = clock()
+        # Reap completed obsolete work without consulting its contents; a late
+        # answer (even an exception) has no authority over the finalized intent.
+        if responsive:
+            completed = [f for f in retired if f.done()]
+            if completed:
+                stats["late_ignored"] += len(completed)
+                retired[:] = [f for f in retired if f not in completed]
+                log("validation", f"Ignored {len(completed)} retired response(s)")
         if not final and now >= 180:
             final = True
             if changed_intent:
                 rev += 1
                 target = world.target
-                if pending is not None and "stale" not in world.effects:
+                if pending is not None and (responsive or "stale" not in world.effects):
                     obsolete.set()
+                    if responsive:
+                        retired.append(pending)
+                        stats["superseded"] += 1
                     pending = None
                     stats["rejected"] += 1
                     stats["speculative_discarded"] += 1
-                    log("validation", "Correction · invalidated partial plan")
+                    log("validation", "Correction · retired partial plan; fresh revision can proceed"
+                        if responsive else "Correction · invalidated partial plan")
             log("speech", f"Final · click {target.upper()}", intent_revision=rev)
         if not seq:
             capture()
@@ -344,13 +376,22 @@ def run(config, emit, cancel):
                 ready_at = now + 50
                 cancel.wait(.005)
                 continue
-            stats["attempts"] += 1
-            stats["requests"] += int(mode != "hybrid")
-            stats["speculative_started"] += int(not final)
             request_rev = rev
             obsolete = threading.Event()
             request_start = clock()
-            pending = start_worker(frame, target, cfg, obsolete)
+            worker_cfg = {**cfg, "_late_partial": responsive and not final
+                          and "stale" in world.effects}
+            pending = start_worker(frame, target, worker_cfg, obsolete, bounded=responsive)
+            if pending is None:
+                # No queued work: retry against fresh pixels when a slot frees.
+                ready_at = clock() + 10
+                cancel.wait(.005)
+                continue
+            stats["attempts"] += 1
+            stats["requests"] += int(mode != "hybrid")
+            stats["speculative_started"] += int(not final)
+            stats["peak_inflight"] = max(stats["peak_inflight"],
+                int(not pending.done()) + sum(not f.done() for f in retired))
             log("inference", f"{'Plan' if final else 'Speculate'} · {target.upper()} · frame {frame.number}",
                 frame_id=frame.number, intent_revision=rev, request_id=stats["attempts"])
         if pending is None or not pending.done() or not final:
