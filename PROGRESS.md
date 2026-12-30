@@ -16,3 +16,5 @@
 | Other extensions | NOT IMPLEMENTED | No Hindi dictation, free-form native typing by voice, full microphone replay benchmark, automated external publishing or production deployment |
 
 The browser and native clients intentionally have separate scopes. The synthetic engine is the only path with provisional planning. Native commands wait for final speech. The current demo is suitable for explaining controller behavior. Completing the live hiring challenge requires measuring an actual speech endpoint and correct visual action with a common model in both modes.
+
+30 December update: **Responsive (offline)** implemented and tested on Linux. Bounded handoff retires obsolete requests and admits replacement work without waiting, with at most two responsive workers across runs. 80 paired trials, zero wrong clicks; stale-cell median 869.4 → 510.2 ms. Original mode and historical data retained. Native/live speech/model behavior remains unverified in this update.

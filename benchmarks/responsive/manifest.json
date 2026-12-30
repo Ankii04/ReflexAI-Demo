@@ -1,0 +1,34 @@
+{
+  "profile": "smoke",
+  "trials": 10,
+  "seed": 42,
+  "delay": 500,
+  "fps": 30,
+  "speed": 3,
+  "decoys": 2,
+  "scenarios": [
+    "stale",
+    "static",
+    "move",
+    "interrupt"
+  ],
+  "modes": [
+    "full",
+    "responsive"
+  ],
+  "live": false,
+  "max_requests": 0,
+  "utc": "2026-12-30T11:30:12.052753+00:00",
+  "python": "3.12.16",
+  "os": "Linux 6.18.64",
+  "cpu": "x86_64",
+  "cores": 9,
+  "files_sha256": {
+    "engine.py": "d65d91d2181ed8764b46abfd34834d3c6a2901337ac28959283c312b094b36ec",
+    "provider.py": "e523bda105027177810adbb1a4529fca169fee256ef84b6d13cf88d5e8f0984e",
+    "benchmarks/runner.py": "117d73b0354ea4b434c94a4f2272ff07763d3fd0e717b90496b8a72dd2902b6c"
+  },
+  "planned": 80,
+  "clock": "perf_counter_ns",
+  "order": "randomized blocks and within-block mode order"
+}

@@ -18,3 +18,20 @@ In the 1,800-trial stress study (360 attempts per mode), the full mode reduced t
 - [Test report](docs/TEST_REPORT.md)
 
 Run `python -m unittest discover -v` and `python -m benchmarks.runner --out private/repeat` from the project root; see README for setup and additional experiments. Results depend on workload and scheduling; no claim of sub-second live AI operation is made.
+
+## 30 December revision-handoff experiment (separate dataset)
+
+On Linux with Python 3.12.16, randomized paired blocks compared the original Full mode to Responsive mode under the same 500 ms simulated provider delay. Ten paired seeds per scenario, 80 attempts total:
+
+| Scenario | Full p50 (ms) | Responsive p50 (ms) | Result |
+|---|---:|---:|---|
+| Stale response | 869.4 | 510.2 | 41.3% lower median |
+| Static | 363.7 | 364.5 | No clear gain |
+| Moving | 368.2 | 364.7 | No clear gain |
+| Interrupt | 512.8 | 509.3 | No clear gain |
+
+All 80 reached the expected fixture goal; no wrong selections or exceptions. Both modes started 20 plans in each ten-run stale cell. The paired median saving was 360.6 ms (descriptive bootstrap interval 352.4–361.6 ms). The control intervals include zero: the evidence supports an improvement specific to non-cooperative stale responses, not a general speedup. These are modeled provider/speech latencies; no new native or live inference timing was measured.
+
+[Raw results](benchmarks/responsive/raw_results.csv) · [Comparison](benchmarks/responsive/comparison.md) · [Paired analysis](benchmarks/responsive/ablations.json) · [Manifest and source hashes](benchmarks/responsive/manifest.json) · [Traces](benchmarks/responsive/traces.jsonl)
+
+Reproduce using the command in README. The previously recorded 1,800-trial experiment above has not been rerun or silently replaced.

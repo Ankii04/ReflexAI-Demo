@@ -77,3 +77,17 @@ The last five commands overwrite their respective reports. Make a copy first to 
 - [Security](SECURITY.md) and [limitations](PROGRESS.md)
 
 Ankit Kumar
+
+## Revision handoff upgrade (30 December)
+
+Try **Stale response** with **Full ReflexAI**, then select **Responsive (offline)** while keeping seed 42 and 500 ms delay. Responsive starts a fresh revision without waiting for the obsolete response. A process-wide two-slot planner limit bounds responsive-mode work across runs; the retired future cannot dispatch, and late results are ignored. The new mode deliberately excludes paid/live inference. The earlier five modes and published datasets remain available.
+
+A separate randomized 80-attempt Linux run (10 pairs per scenario, 4 scenarios) measured stale-response median **869.4 → 510.2 ms (41.3% lower)**; all 80 controlled goals were reached with zero wrong selections. The static, move and interrupt controls did not demonstrate a clear median improvement. Inspect the new Performance dataset and Flight Recorder, or reproduce with:
+
+```sh
+python -m benchmarks.runner --scenarios stale,static,move,interrupt --modes full,responsive --trials 10 --delay 500 --out private/revision-repeat
+```
+
+[Revision handoff results](benchmarks/responsive/comparison.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Actual slowed engine-event replay](ReflexAI_Responsive_Trace.mp4)
+
+The replay is not a new live voice or browser recording. It uses real events and synthetic board images from the offline engine, displayed at slower speed. The original browser walkthrough remains above. See [verification](docs/TEST_REPORT.md) for test scope and remaining limitations.

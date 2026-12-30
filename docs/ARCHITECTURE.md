@@ -27,3 +27,9 @@ flowchart TD
 **Native path.** The separate Win32 loop owns windows, captures its control, reads final commands and checks foreground ownership. Speech events and inference cross bounded queues. Local speech uses a .NET helper. The optional browser bridge listens on a random loopback port and accepts a limited grammar. Native dispatch is independent from the web experiment and has no shared trace timeline.
 
 **Observability.** Fifteen recent runs and up to 250 events per run are in memory. Export before shutdown. Timeline shading is first-to-last event extent. The breakdown shows the head start relative to the observed final event, remaining wait, last validation to dispatch and post-click verification. Events do not represent CPU utilization.
+
+## Responsive revision handoff (offline experiment)
+
+The original stale-response case intentionally waits for the old result at the revision barrier. Responsive mode instead atomically retires the obsolete future, requests cancellation and admits fresh work against the current frame. The stale partial worker in this scenario models a non-cooperative request: it may return after the revision changes. The controller reaps completed retired futures without reading their result. Only the active future may reach the existing final-intent and fresh-pixel validation barrier.
+
+A process-wide bounded semaphore admits at most two responsive planner workers (including retired work). No queue can grow behind a stalled worker: on saturation the controller defers admission and captures the latest frame. Each run still has a three-attempt limit and 60-second deadline. Cancellation of the run suppresses all dispatch; stale threads release their slot on actual completion. Full mode is retained as the historical comparator. The experiment is intentionally offline-only; it does not claim cancellation of network billing, arbitrary desktop actions or live speech handling.
